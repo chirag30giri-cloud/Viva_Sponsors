@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKSHAM 2026 · Brand Partnership</title>
+<style>
+  :root {
+    --ink: #0d0c0a;
+    --ink-2: #17150f;
+    --gold: #d9b56a;
+    --gold-deep: #9c7a2b;
+    --cream: #f3ead2;
+    --muted: #b9ad8a;
+    --line: rgba(217, 181, 106, .28);
+    --paper: #fbf8f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--cream); font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.55; }
+  a { color: var(--gold); }
+  img, video { max-width: 100%; display: block; }
+  .wrap { width: min(1100px, 92%); margin: 0 auto; }
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 12px; color: var(--gold); font-weight: 700; margin: 0 0 12px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; line-height: 1.15; }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; color: #f6e7bd; }
+  p { margin: 0 0 14px; color: #e8dfc7; }
+  .muted { color: var(--muted); font-size: 14px; }
+
+  /* Nav */
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(13,12,10,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+  .brand { font-family: Georgia, serif; font-weight: 700; letter-spacing: .12em; color: var(--gold); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav a { color: var(--cream); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero { padding: 96px 0 80px; background: radial-gradient(ellipse at top, #2a2213 0%, var(--ink) 60%); }
+  .hero .kicker { color: var(--gold); letter-spacing: .25em; text-transform: uppercase; font-size: 13px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(48px, 9vw, 92px); color: #e7c77f; letter-spacing: .04em; }
+  .hero .tag { font-family: Georgia, serif; font-size: clamp(20px, 3vw, 28px); color: var(--cream); margin: 18px 0 26px; max-width: 720px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 15px; }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-ghost { border: 1px solid var(--gold); color: var(--gold); }
+  .hero .meta { margin-top: 36px; display: flex; gap: 28px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  .hero .meta strong { color: var(--cream); }
+
+  /* Cards & grids */
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { font-size: 20px; color: #f6e7bd; margin-bottom: 8px; }
+  .card .big { font-family: Georgia, serif; font-size: 34px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+  .label { display: inline-block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; margin-bottom: 12px; }
+
+  /* Videos */
+  .videos { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .videos { grid-template-columns: 1.4fr 1fr; } .videos .portrait-wrap { grid-row: span 2; } }
+  .vbox { background: #000; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .vbox video { width: 100%; height: auto; background: #000; }
+  .vcap { padding: 14px 18px 18px; background: var(--ink-2); }
+  .vcap h3 { font-size: 18px; color: #f6e7bd; margin-bottom: 4px; }
+  .vcap p { margin: 0; font-size: 14px; color: var(--muted); }
+  .portrait-wrap .vbox video { aspect-ratio: 9 / 16; object-fit: cover; }
+
+  /* Tiers */
+  .tier { position: relative; }
+  .tier.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .tier .amt { font-family: Georgia, serif; font-size: 26px; color: var(--gold); font-weight: 700; margin: 6px 0 4px; }
+  .tier .who { color: var(--muted); font-size: 14px; margin-bottom: 12px; font-style: italic; }
+  .tier ul { margin: 0; padding-left: 18px; color: #e8dfc7; font-size: 15px; }
+  .tier li { margin-bottom: 6px; }
+  .tier .pill { position: absolute; top: 18px; right: 18px; font-size: 11px; background: var(--gold); color: var(--ink); padding: 4px 9px; border-radius: 999px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Table */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; background: var(--ink-2); }
+  th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
+  th { background: #221e14; color: var(--gold); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  td:first-child { color: #f6e7bd; font-weight: 700; }
+  tr:last-child td { border-bottom: 0; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* Steps */
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .steps li { counter-increment: s; background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: Georgia, serif; color: var(--gold); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .steps strong { color: #f6e7bd; display: block; margin-bottom: 4px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+
+  /* Stats */
+  .stat-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 22px; }
+  .stat { text-align: center; padding: 22px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2); }
+  .stat .n { font-family: Georgia, serif; font-size: 30px; color: var(--gold); font-weight: 700; }
+  .stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* Brochure band */
+  .band { background: linear-gradient(120deg, #2a2213, #14120d); border: 1px solid var(--gold-deep); border-radius: 20px; padding: 36px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+  /* Contact */
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .contact-list li { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .contact-list strong { color: #f6e7bd; }
+  .contact-list a { color: var(--cream); text-decoration: none; }
+  .contact-list a:hover { color: var(--gold); text-decoration: underline; }
+
+  footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .disclaimer { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">SAKSHAM</a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#videos">Highlights</a></li>
+        <li><a href="#tiers">Partnerships</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="img/Sponsorship Kit.pdf">Brochure (PDF)</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div id="top" class="hero">
+  <div class="wrap">
+    <div class="kicker">Viva College · Vasai–Virar, Maharashtra · 10th Year Edition</div>
+    <h1>SAKSHAM</h1>
+    <p class="tag">A platform for brands to connect with the next generation.</p>
+    <p class="muted" style="max-width:640px;">Official sponsorship &amp; brand association for two college-fest windows: a 4-day December 2026 edition and a 2-day January 2027 edition.</p>
+    <div class="btns" style="margin-top:24px;">
+      <a class="btn btn-gold" href="#contact">Request a partnership meeting</a>
+      <a class="btn btn-ghost" href="brochure.pdf">Open brochure (PDF)</a>
+    </div>
+    <div class="meta">
+      <span><strong>16–19 Dec 2026</strong> · December edition (4 days)</span>
+      <span><strong>Jan 2027</strong> · January edition (2 days, dates TBC)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">01 · The Opportunity</p>
+    <h2>Two event windows. One partnership.</h2>
+    <p style="max-width:760px;">Partner with SAKSHAM across two college-fest moments, with visibility and activations tied to agreed deliverables. SAKSHAM combines cultural programming, student participation and brand engagement, giving brands a direct, on-ground way to build awareness, create product experiences and engage with students.</p>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n">6</div><div class="l">Event days<br>(4 December + 2 January)</div></div>
+      <div class="stat"><div class="n">8K–10K</div><div class="l">Estimated audience reach<br>(planning estimate)</div></div>
+      <div class="stat"><div class="n">₹2.5 L</div><div class="l">Overall sponsorship<br>fundraising target</div></div>
+    </div>
+    <p class="note">Audience numbers are planning estimates, not audited attendance. The ₹2.5 lakh figure is an overall goal across cash sponsorships, category partners and stalls, not confirmed revenue.</p>
+
+    <div class="grid g3" style="margin-top:30px;">
+      <div class="card"><span class="label">Visibility</span><h3>Logo placement</h3><p>Logo placement across approved event assets and venue branding.</p></div>
+      <div class="card"><span class="label">Experience</span><h3>On-ground activation</h3><p>Booth, sampling, demo or interactive activation.</p></div>
+      <div class="card"><span class="label">Engagement</span><h3>Real conversations</h3><p>Meaningful conversations with attendees and student communities.</p></div>
+      <div class="card"><span class="label">Content</span><h3>Agreed social content</h3><p>Social-media mentions, posts or recap content, as agreed.</p></div>
+      <div class="card"><span class="label">Positioning</span><h3>Category status</h3><p>Relevant partner status such as Official Beverage Partner.</p></div>
+      <div class="card"><span class="label">Measurement</span><h3>Post-event summary</h3><p>A summary of delivered assets and the metrics available.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="wrap">
+    <p class="eyebrow">02 · Event Highlights</p>
+    <h2>See the campus energy in action</h2>
+    <p style="max-width:760px;">Footage from earlier SAKSHAM stalls and activations on campus. Partner brands appear on real on-ground setups like these.</p>
+
+    <div class="videos" style="margin-top:28px;">
+      <div class="vbox">
+        <video controls playsinline preload="metadata" poster="img/poster-highlights.jpg">
+          <source src="videos/stall-highlights.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <div class="vcap"><h3>Stall highlights</h3><p>Food-counter activations and campus footfall.</p></div>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="vbox">
+          <video controls playsinline preload="metadata" poster="img/poster-dessert.jpg">
+            <source src="videos/dessert-counter-portrait.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+          <div class="vcap"><h3>Counter in action</h3><p>Sampling and product-trial format.</p></div>
+        </div>
+      </div>
+
+      <div class="vbox">
+        <video controls playsinline preload="metadata" poster="img/poster-food-stall.jpg">
+          <source src="videos/campus-food-stall.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <div class="vcap"><h3>Campus food stall</h3><p>A branded stall on the festival floor.</p></div>
+      </div>
+    </div>
+
+    <div class="stat-row" style="margin-top:40px;">
+      <div class="stat"><div class="n">9,000+</div><div class="l">Footfall<br>(2025, organiser figure)</div></div>
+      <div class="stat"><div class="n">80+</div><div class="l">Colleges<br>(2025)</div></div>
+      <div class="stat"><div class="n">400+</div><div class="l">Faculty &amp; guests<br>(2025)</div></div>
+      <div class="stat"><div class="n">500+</div><div class="l">Volunteers &amp; organisers<br>(2025)</div></div>
+    </div>
+    <p class="note">These are SAKSHAM 2025 figures as reported by the organisers and are shown for reference. The 2026 estimate above is a planning figure.</p>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers">
+  <div class="wrap">
+    <p class="eyebrow">03 · Partnership Tiers</p>
+    <h2>Choose the level of brand association</h2>
+    <p style="max-width:760px;">Each tier is a separate commercial option. Naming rights, exclusivity and inventory require written agreement. All rates are indicative and subject to college / organising committee approval.</p>
+
+    <div class="grid g3" style="margin-top:26px;">
+      <div class="card tier featured">
+        <span class="pill">Lead partner</span>
+        <span class="label">Title Sponsor</span>
+        <div class="amt">₹1.75L – ₹2.5L</div>
+        <div class="who">1 exclusive lead partner</div>
+        <ul>
+          <li>Primary naming association on approved event communication</li>
+          <li>Top-tier logo on main creatives</li>
+          <li>Premium main-area branding, subject to approval</li>
+          <li>Priority stall location, subject to availability</li>
+          <li>Dedicated brand announcement</li>
+          <li>Post-event delivery report</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <span class="label">Powered By</span>
+        <div class="amt">₹1L – ₹1.5L</div>
+        <div class="who">Limited partners; category separation</div>
+        <ul>
+          <li>Prominent "Powered By" association on selected creatives</li>
+          <li>Logo on approved posters, digital assets and venue signage</li>
+          <li>Brand stall or activation space, subject to availability</li>
+          <li>Stage mentions at agreed intervals</li>
+          <li>Agreed social features and event-day coverage</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <span class="label">Co-Powered By</span>
+        <div class="amt">₹60K – ₹90K</div>
+        <div class="who">Selected supporting partners</div>
+        <ul>
+          <li>Co-Powered By credit on selected creatives</li>
+          <li>Shared logo placement, digital and physical</li>
+          <li>Standard stall or activation opportunity</li>
+          <li>Group acknowledgement during event moments</li>
+          <li>A defined number of social mentions or story tags</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <span class="label">Associate Sponsor</span>
+        <div class="amt">₹30K – ₹50K</div>
+        <div class="who">Multiple partners, controlled logo inventory</div>
+        <ul>
+          <li>Standard logo presence on selected assets</li>
+          <li>Shared acknowledgements</li>
+          <li>Optional stall or activation</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <span class="label">Official Category Partner</span>
+        <div class="amt">₹20K – ₹40K</div>
+        <div class="who">Beverage, Food, Coffee, Fashion, Gifting or Technology</div>
+        <ul>
+          <li>Official category status for one product area</li>
+          <li>Category-level recognition on selected assets</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <span class="label">Stall / Exhibition Partner</span>
+        <div class="amt">₹3.5K – ₹5K</div>
+        <div class="who">Subject to space, product fit, permissions and logistics</div>
+        <ul>
+          <li>Physical stall opportunity</li>
+          <li>Stall size, power, setup and security confirmed separately</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">In-kind partnerships can be considered where value, quantity, delivery and recognition are agreed in writing. In-kind value is recorded separately and is not counted as cash.</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <p class="eyebrow">04 · Benefits &amp; Activations</p>
+    <h2>Indicative sponsor benefit matrix</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Benefit</th><th>Title</th><th>Powered By</th><th>Co-Powered By</th><th>Associate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Naming credit</td><td>Primary</td><td>Powered By</td><td>Co-Powered By</td><td>–</td></tr>
+          <tr><td>Main event creative</td><td>Top</td><td>Prominent</td><td>Shared</td><td>Standard</td></tr>
+          <tr><td>Digital logo placement</td><td>Top</td><td>Prominent</td><td>Shared</td><td>Selected</td></tr>
+          <tr><td>Venue branding</td><td>Premium</td><td>Prominent</td><td>Selected</td><td>Limited</td></tr>
+          <tr><td>Stage mentions</td><td>Priority</td><td>Scheduled</td><td>Group</td><td>Group</td></tr>
+          <tr><td>Stall / activation</td><td>Priority</td><td>Priority</td><td>Subject to space</td><td>Optional</td></tr>
+          <tr><td>Social media</td><td>Dedicated*</td><td>Featured*</td><td>Shared*</td><td>Group*</td></tr>
+          <tr><td>Category exclusivity</td><td>Negotiated</td><td>Negotiated</td><td>Usually no</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">*Exact number, format and publishing dates to be agreed. No guaranteed reach or impressions unless separately contracted.</p>
+
+    <h3 style="margin:44px 0 16px;font-size:24px;color:#f6e7bd;">Activation ideas</h3>
+    <div class="grid g3">
+      <div class="card"><h3>Sampling zone</h3><p>Product trial, tasting or demo counter.</p></div>
+      <div class="card"><h3>Interactive challenge</h3><p>Games, quizzes, contests or branded challenges.</p></div>
+      <div class="card"><h3>Photo / content spot</h3><p>A branded installation for attendee-created content.</p></div>
+      <div class="card"><h3>Product showcase</h3><p>Hands-on demos, product display or sign-up desk.</p></div>
+      <div class="card"><h3>Campus connect</h3><p>Opt-in coupons, student offers or QR-based information.</p></div>
+      <div class="card"><h3>Prize / gifting partner</h3><p>Approved giveaways, rewards or event merchandise.</p></div>
+    </div>
+    <p class="note">All activations require prior approval. No collection of personal data without clear consent and an approved process.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">05 · How We Work</p>
+    <h2>From first conversation to signed partnership</h2>
+    <ol class="steps">
+      <li><strong>Research</strong><span>We find your brand, category fit and decision-maker.</span></li>
+      <li><strong>Personalise</strong><span>We lead with your audience and a relevant activation idea.</span></li>
+      <li><strong>Present</strong><span>One recommended tier plus an alternative.</span></li>
+      <li><strong>Discuss</strong><span>Objectives, budget, deliverables and timeline.</span></li>
+      <li><strong>Follow up</strong><span>Within 24–48 hours, with the next action recorded.</span></li>
+      <li><strong>Close</strong><span>Written approval, payment terms and logo assets.</span></li>
+    </ol>
+    <div class="card" style="margin-top:26px;">
+      <h3>Our commitments</h3>
+      <ul style="margin:10px 0 0;padding-left:20px;color:#e8dfc7;">
+        <li>Every deliverable has an owner, placement, quantity and delivery date.</li>
+        <li>Cash sponsorship and in-kind support are recorded separately, with agreed valuation.</li>
+        <li>Stall size, power, setup timing, security and product restrictions are confirmed separately.</li>
+        <li>All rates and commitments are subject to college / organising committee approval and written agreement.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BROCHURE -->
+<section id="brochure">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px;">Full details</p>
+        <h2 style="margin:0 0 6px;font-size:30px;">Read the complete brochure</h2>
+        <p class="muted" style="margin:0;">Five pages: opportunity, tiers, benefit matrix, activations and next steps.</p>
+      </div>
+      <a class="btn btn-gold" href="img/Sponsorship Kit.pdf">Open brochure (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">06 · Contact</p>
+    <h2>Let's build a partnership that shows up.</h2>
+    <p style="max-width:760px;">Join SAKSHAM as a brand partner across our December and January editions. Reach out to request a meeting and we'll tailor the right partnership tier for your brand.</p>
+    <ul class="contact-list" style="margin-top:22px;max-width:620px;">
+      <li><strong>Harshil</strong> · <a href="tel:+916350273049">+91 63502 73049</a></li>
+      <li><strong>Ayush Gupta</strong> · <a href="tel:+918080796849">+91 80807 96849</a> · <a href="mailto:ayushgupta19082003@gmail.com">ayushgupta19082003@gmail.com</a></li>
+      <li><strong>Instagram</strong> · <a href="https://www.instagram.com/vivastudentcouncil" target="_blank" rel="noopener">@vivastudentcouncil</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>SAKSHAM | VIVA College, Vasai–Virar, Maharashtra</span>
+    <span class="disclaimer">Figures marked as estimates are planning assumptions. Rates are indicative and subject to written agreement.</span>
+  </div>
+</footer>
+
+</body>
+</html>
